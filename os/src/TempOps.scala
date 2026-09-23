@@ -21,12 +21,12 @@ object temp {
    * behavior by setting `deleteOnExit = false`
    */
   def apply(
-      contents: Source = null,
-      dir: Path = null,
-      prefix: String = null,
-      suffix: String = null,
+      contents: Source | Null = null,
+      dir: Path | Null = null,
+      prefix: String | Null = null,
+      suffix: String | Null = null,
       deleteOnExit: Boolean = true,
-      perms: PermSet = null
+      perms: PermSet | Null = null
   ): Path = {
     val permArray: Array[FileAttribute[_]] =
       if (perms == null) Array.empty
@@ -53,10 +53,10 @@ object temp {
    * behavior by setting `deleteOnExit = false`
    */
   def dir(
-      dir: Path = null,
-      prefix: String = null,
+      dir: Path | Null = null,
+      prefix: String | Null = null,
       deleteOnExit: Boolean = true,
-      perms: PermSet = null
+      perms: PermSet | Null = null
   ): Path = {
     val permArray: Array[FileAttribute[_]] =
       if (perms == null) Array.empty

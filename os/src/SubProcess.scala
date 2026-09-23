@@ -227,7 +227,7 @@ object SubProcess {
    * The env passed by default to child processes.
    * When `null`, the system environment is used.
    */
-  val env = new scala.util.DynamicVariable[Map[String, String]](null)
+  val env = new scala.util.DynamicVariable[Map[String, String] | Null](null)
 
   /**
    * A [[BufferedWriter]] with the underlying [[java.io.OutputStream]] exposed

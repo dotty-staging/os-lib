@@ -278,7 +278,7 @@ object PathTestsCustomFilesystem extends TestSuite {
   }
 
   private lazy val isWindows: Boolean = {
-    sys.props("os.name").toLowerCase().contains("windows")
+    sys.props("os.name").nn.toLowerCase().contains("windows")
   }
 
   private lazy val isJava11OrAbove: Boolean = {

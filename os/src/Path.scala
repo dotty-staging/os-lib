@@ -473,7 +473,7 @@ object Path extends PathMacros {
    * Equivalent to [[os.Path.apply]], but automatically expands a
    * leading `~/` into the user's home directory, for convenience
    */
-  def expandUser[T: PathConvertible](f0: T, base: Path = null) = {
+  def expandUser[T: PathConvertible](f0: T, base: Path | Null = null) = {
     val f = implicitly[PathConvertible[T]].apply(f0)
     if (f.subpath(0, 1).toString != "~") if (base == null) Path(f0) else Path(f0, base)
     else {
@@ -508,7 +508,7 @@ object Path extends PathMacros {
         var xSeg = ""
         var ySeg = ""
         var i = 0
-        var result: Integer = null
+        var result: Integer = null.asInstanceOf[Integer]
         while ({
           xSeg = x.getSegment(i)
           ySeg = y.getSegment(i)

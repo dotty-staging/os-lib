@@ -14,10 +14,10 @@ object call {
    */
   def apply(
       cmd: Shellable,
-      env: Map[String, String] = null,
+      env: Map[String, String] | Null = null,
       // Make sure `cwd` only comes after `env`, so `os.call("foo", path)` is a compile error
       // since the correct syntax is `os.call(("foo", path))`
-      cwd: Path = null,
+      cwd: Path | Null = null,
       stdin: ProcessInput = Pipe,
       stdout: ProcessOutput = Pipe,
       stderr: ProcessOutput = os.Inherit,
@@ -84,8 +84,8 @@ object spawn {
       cmd: Shellable,
       // Make sure `cwd` only comes after `env`, so `os.spawn("foo", path)` is a compile error
       // since the correct syntax is `os.spawn(("foo", path))`
-      env: Map[String, String] = null,
-      cwd: Path = null,
+      env: Map[String, String] | Null = null,
+      cwd: Path | Null = null,
       stdin: ProcessInput = Pipe,
       stdout: ProcessOutput = Pipe,
       stderr: ProcessOutput = os.Inherit,
@@ -190,8 +190,8 @@ case class proc(command: Shellable*) {
    *       issued. Check the documentation for your JDK's `Process.destroy`.
    */
   def call(
-      cwd: Path = null,
-      env: Map[String, String] = null,
+      cwd: Path | Null = null,
+      env: Map[String, String] | Null = null,
       stdin: ProcessInput = Pipe,
       stdout: ProcessOutput = Pipe,
       stderr: ProcessOutput = os.Inherit,
@@ -293,8 +293,8 @@ case class proc(command: Shellable*) {
    * processing you do in those callbacks is thread safe!
    */
   def spawn(
-      cwd: Path = null,
-      env: Map[String, String] = null,
+      cwd: Path | Null = null,
+      env: Map[String, String] | Null = null,
       stdin: ProcessInput = Pipe,
       stdout: ProcessOutput = Pipe,
       stderr: ProcessOutput = os.Inherit,
@@ -396,7 +396,7 @@ case class proc(command: Shellable*) {
 case class ProcGroup private[os] (commands: Seq[proc]) {
   assert(commands.size >= 2)
 
-  private lazy val isWindows = sys.props("os.name").toLowerCase().contains("windows")
+  private lazy val isWindows = sys.props("os.name").nn.toLowerCase().contains("windows")
 
   /**
    * Invokes the given pipeline like a function, passing in input and returning a
@@ -440,8 +440,8 @@ case class ProcGroup private[os] (commands: Seq[proc]) {
    *       issued. Check the documentation for your JDK's `Process.destroy`.
    */
   def call(
-      cwd: Path = null,
-      env: Map[String, String] = null,
+      cwd: Path | Null = null,
+      env: Map[String, String] | Null = null,
       stdin: ProcessInput = Pipe,
       stdout: ProcessOutput = Pipe,
       stderr: ProcessOutput = os.Inherit,
@@ -534,8 +534,8 @@ case class ProcGroup private[os] (commands: Seq[proc]) {
    *                         supporting interruptable piping. Disabled by default on Windows.
    */
   def spawn(
-      cwd: Path = null,
-      env: Map[String, String] = null,
+      cwd: Path | Null = null,
+      env: Map[String, String] | Null = null,
       stdin: ProcessInput = Pipe,
       stdout: ProcessOutput = Pipe,
       stderr: ProcessOutput = os.Inherit,
@@ -612,8 +612,8 @@ object ProcessOps {
   val spawnHook = new scala.util.DynamicVariable[os.Path => Unit]({ p => () })
   def buildProcess(
       command: Seq[String],
-      cwd: Path = null,
-      env: Map[String, String] = null,
+      cwd: Path | Null = null,
+      env: Map[String, String] | Null = null,
       stdin: ProcessInput = Pipe,
       stdout: ProcessOutput = Pipe,
       stderr: ProcessOutput = os.Inherit,
@@ -624,7 +624,7 @@ object ProcessOps {
 
     val environment = builder.environment()
 
-    def addToProcessEnv(env: Map[String, String]) =
+    def addToProcessEnv(env: Map[String, String] | Null) =
       if (env != null) {
         for ((k, v) <- env) {
           if (v != null) environment.put(k, v)

@@ -3,7 +3,7 @@ package test.os
 import utest._
 
 object NoHomeTests extends TestSuite {
-  private lazy val isWindows = sys.props("os.name").toLowerCase().contains("windows")
+  private lazy val isWindows = sys.props("os.name").nn.toLowerCase().contains("windows")
 
   val tests = Tests {
     test("pwd when home is not available") {

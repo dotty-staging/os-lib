@@ -41,7 +41,7 @@ object makeDir extends Function1[Path, Unit] {
    */
   object all extends Function1[Path, Unit] {
     def apply(path: Path): Unit = apply(path, null, true)
-    def apply(path: Path, perms: PermSet = null, acceptLinkedDirectory: Boolean = true): Unit = {
+    def apply(path: Path, perms: PermSet | Null = null, acceptLinkedDirectory: Boolean = true): Unit = {
       checker.value.onWrite(path)
       // We special case calling makeDir.all on a symlink to a directory;
       // normally createDirectories blows up noisily, when really what most
@@ -376,7 +376,7 @@ object hardlink {
  * Creates a symbolic link between two paths
  */
 object symlink {
-  def apply(link: Path, dest: FilePath, perms: PermSet = null): Unit = {
+  def apply(link: Path, dest: FilePath, perms: PermSet | Null = null): Unit = {
     checker.value.onWrite(link)
     checker.value.onRead(dest match {
       case p: RelPath => link / RelPath.up / p

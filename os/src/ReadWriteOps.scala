@@ -23,7 +23,7 @@ object write {
    */
   def outputStream(
       target: Path,
-      perms: PermSet = null,
+      perms: PermSet | Null = null,
       createFolders: Boolean = false,
       openOptions: Seq[OpenOption] = Seq(CREATE, WRITE)
   ) = {
@@ -51,7 +51,7 @@ object write {
       target: Path,
       data: Source,
       flags: Seq[StandardOpenOption],
-      perms: PermSet,
+      perms: PermSet | Null,
       offset: Long
   ) = {
     checker.value.onWrite(target)
@@ -73,7 +73,7 @@ object write {
   def apply(
       target: Path,
       data: Source,
-      perms: PermSet = null,
+      perms: PermSet | Null = null,
       createFolders: Boolean = false
   ): Unit = {
     if (createFolders) makeDir.all(target / RelPath.up, perms)
@@ -88,7 +88,7 @@ object write {
     def apply(
         target: Path,
         data: Source,
-        perms: PermSet = null,
+        perms: PermSet | Null = null,
         createFolders: Boolean = false
     ): Unit = {
       if (createFolders) makeDir.all(target / RelPath.up, perms)
@@ -104,7 +104,7 @@ object write {
     /**
      * Open a [[java.io.OutputStream]] to write or append to the given file
      */
-    def outputStream(target: Path, perms: PermSet = null, createFolders: Boolean = false) = {
+    def outputStream(target: Path, perms: PermSet | Null = null, createFolders: Boolean = false) = {
       os.write.outputStream(
         target,
         perms,
@@ -128,7 +128,7 @@ object write {
     def apply(
         target: Path,
         data: Source,
-        perms: PermSet = null,
+        perms: PermSet | Null = null,
         offset: Long = 0,
         createFolders: Boolean = false,
         truncate: Boolean = true
@@ -149,7 +149,7 @@ object write {
     /**
      * Open a [[java.io.OutputStream]] to write to the given file
      */
-    def outputStream(target: Path, perms: PermSet = null, createFolders: Boolean = false) = {
+    def outputStream(target: Path, perms: PermSet | Null = null, createFolders: Boolean = false) = {
       os.write.outputStream(
         target,
         perms,
