@@ -183,10 +183,10 @@ object ExampleTests extends TestSuite {
 
       // The relative difference between two paths
       val target = os.pwd / "out/scratch/file"
-      assert((target relativeTo os.pwd) == os.rel / "out/scratch/file")
+      assert(target.relativeTo(os.pwd) == os.rel / "out/scratch/file")
 
       // `up`s get resolved automatically
-      val minus = os.pwd relativeTo target
+      val minus = os.pwd.relativeTo(target)
       val ups = os.up / os.up / os.up
       assert(minus == ups)
       (
@@ -203,14 +203,14 @@ object ExampleTests extends TestSuite {
 
       // The relative difference between two paths
       val target = os.pwd / "out/scratch/file"
-      assert((target subRelativeTo os.pwd) == os.sub / "out/scratch/file")
+      assert(target.subRelativeTo(os.pwd) == os.sub / "out/scratch/file")
 
       // Converting os.RelPath to os.SubPath
       val rel3 = os.rel / "folder/file"
       val sub4 = rel3.asSubPath
 
       // `up`s are not allowed in sub paths
-      intercept[Exception](os.pwd subRelativeTo target)
+      intercept[Exception](os.pwd.subRelativeTo(target))
     }
     test("relSubPathEquality") {
       assert(
@@ -220,13 +220,13 @@ object ExampleTests extends TestSuite {
     }
     test("relPathCombine") {
       val target = os.pwd / "out/scratch/file"
-      val rel = target relativeTo os.pwd
+      val rel = target.relativeTo(os.pwd)
       val newBase = os.root / "code/server"
       assert(newBase / rel == os.root / "code/server/out/scratch/file")
     }
     test("subPathCombine") {
       val target = os.pwd / "out/scratch/file"
-      val sub = target subRelativeTo os.pwd
+      val sub = target.subRelativeTo(os.pwd)
       val newBase = os.root / "code/server"
       assert(
         newBase / sub == os.root / "code/server/out/scratch/file",

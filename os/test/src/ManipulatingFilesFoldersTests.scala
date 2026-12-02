@@ -119,10 +119,10 @@ object ManipulatingFilesFoldersTests extends TestSuite {
         os.copy(src / "t1", dest / "t1", followLinks = false, replaceExisting = false)
 
         val src_list = os.walk(src, includeTarget = false, followLinks = false)
-          .map(_ relativeTo src)
+          .map(_.relativeTo(src))
           .sorted
         val dest_list = os.walk(dest, includeTarget = false, followLinks = false)
-          .map(_ relativeTo dest)
+          .map(_.relativeTo(dest))
           .sorted
 
         assert(dest_list == src_list)
@@ -139,8 +139,8 @@ object ManipulatingFilesFoldersTests extends TestSuite {
             assert(os.readLink(src_path) == os.readLink(dest_path))
           } else if (os.isDir(src_path, followLinks = false)) {
             assert(os.isDir(dest_path, followLinks = false))
-            val s = os.list(src_path, sort = true).map(_ relativeTo src).toList
-            val d = os.list(dest_path, sort = true).map(_ relativeTo dest).toList
+            val s = os.list(src_path, sort = true).map(_.relativeTo(src)).toList
+            val d = os.list(dest_path, sort = true).map(_.relativeTo(dest)).toList
             assert(d == s)
           } else {
             assert(false)
