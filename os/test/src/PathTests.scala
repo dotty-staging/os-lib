@@ -266,13 +266,13 @@ object PathTests extends TestSuite {
         }
         test("Relativize") {
           def eq[T](p: T, q: T) = assert(p == q)
-          test - eq(rel / "omg" / "bbq" / "wtf" relativeTo rel / "omg" / "bbq" / "wtf", rel)
-          test - eq(rel / "omg" / "bbq" relativeTo rel / "omg" / "bbq" / "wtf", up)
-          test - eq(rel / "omg" / "bbq" / "wtf" relativeTo rel / "omg" / "bbq", rel / "wtf")
-          test - eq(rel / "omg" / "bbq" relativeTo rel / "omg" / "bbq" / "wtf", up)
-          test - eq(up / "omg" / "bbq" relativeTo rel / "omg" / "bbq", up / up / up / "omg" / "bbq")
+          test - eq((rel / "omg" / "bbq" / "wtf").relativeTo(rel / "omg" / "bbq" / "wtf"), rel)
+          test - eq((rel / "omg" / "bbq").relativeTo(rel / "omg" / "bbq" / "wtf"), up)
+          test - eq((rel / "omg" / "bbq" / "wtf").relativeTo(rel / "omg" / "bbq"), rel / "wtf")
+          test - eq((rel / "omg" / "bbq").relativeTo(rel / "omg" / "bbq" / "wtf"), up)
+          test - eq((up / "omg" / "bbq").relativeTo(rel / "omg" / "bbq"), up / up / up / "omg" / "bbq")
           test - intercept[PathError.NoRelativePath](
-            rel / "omg" / "bbq" relativeTo up / "omg" / "bbq"
+            (rel / "omg" / "bbq").relativeTo(up / "omg" / "bbq")
           )
         }
       }
@@ -320,10 +320,10 @@ object PathTests extends TestSuite {
         }
         test("Relativize") {
           def eq[T](p: T, q: T) = assert(p == q)
-          test - eq(sub / "omg" / "bbq" / "wtf" relativeTo sub / "omg" / "bbq" / "wtf", rel)
-          test - eq(sub / "omg" / "bbq" relativeTo sub / "omg" / "bbq" / "wtf", up)
-          test - eq(sub / "omg" / "bbq" / "wtf" relativeTo sub / "omg" / "bbq", rel / "wtf")
-          test - eq(sub / "omg" / "bbq" relativeTo sub / "omg" / "bbq" / "wtf", up)
+          test - eq((sub / "omg" / "bbq" / "wtf").relativeTo(sub / "omg" / "bbq" / "wtf"), rel)
+          test - eq((sub / "omg" / "bbq").relativeTo(sub / "omg" / "bbq" / "wtf"), up)
+          test - eq((sub / "omg" / "bbq" / "wtf").relativeTo(sub / "omg" / "bbq"), rel / "wtf")
+          test - eq((sub / "omg" / "bbq").relativeTo(sub / "omg" / "bbq" / "wtf"), up)
         }
       }
 
@@ -338,12 +338,12 @@ object PathTests extends TestSuite {
         }
         test("Relativize") {
           def eq[T](p: T, q: T) = assert(p == q)
-          test - eq(root / "omg" / "bbq" / "wtf" relativeTo root / "omg" / "bbq" / "wtf", rel)
-          test - eq(root / "omg" / "bbq" relativeTo root / "omg" / "bbq" / "wtf", up)
-          test - eq(root / "omg" / "bbq" / "wtf" relativeTo root / "omg" / "bbq", rel / "wtf")
-          test - eq(root / "omg" / "bbq" relativeTo root / "omg" / "bbq" / "wtf", up)
+          test - eq((root / "omg" / "bbq" / "wtf").relativeTo(root / "omg" / "bbq" / "wtf"), rel)
+          test - eq((root / "omg" / "bbq").relativeTo(root / "omg" / "bbq" / "wtf"), up)
+          test - eq((root / "omg" / "bbq" / "wtf").relativeTo(root / "omg" / "bbq"), rel / "wtf")
+          test - eq((root / "omg" / "bbq").relativeTo(root / "omg" / "bbq" / "wtf"), up)
           test - intercept[PathError.NoRelativePath](
-            rel / "omg" / "bbq" relativeTo up / "omg" / "bbq"
+            (rel / "omg" / "bbq").relativeTo(up / "omg" / "bbq")
           )
         }
       }
@@ -380,19 +380,19 @@ object PathTests extends TestSuite {
         test("Relative") - {
           assert(rel / "omg" / "wtf" == rel / "omg" / "wtf")
           assert(rel / "omg" / "wtf" != rel / "omg" / "wtf" / "bbq")
-          assert(rel / "omg" / "wtf" / "bbq" startsWith rel / "omg" / "wtf")
-          assert(rel / "omg" / "wtf" startsWith rel / "omg" / "wtf")
-          assert(up / "omg" / "wtf" startsWith up / "omg" / "wtf")
-          assert(!(rel / "omg" / "wtf" startsWith rel / "omg" / "wtf" / "bbq"))
-          assert(!(up / "omg" / "wtf" startsWith rel / "omg" / "wtf"))
-          assert(!(rel / "omg" / "wtf" startsWith up / "omg" / "wtf"))
+          assert((rel / "omg" / "wtf" / "bbq").startsWith(rel / "omg" / "wtf"))
+          assert((rel / "omg" / "wtf").startsWith(rel / "omg" / "wtf"))
+          assert((up / "omg" / "wtf").startsWith(up / "omg" / "wtf"))
+          assert(!((rel / "omg" / "wtf").startsWith(rel / "omg" / "wtf" / "bbq")))
+          assert(!((up / "omg" / "wtf").startsWith(rel / "omg" / "wtf")))
+          assert(!((rel / "omg" / "wtf").startsWith(up / "omg" / "wtf")))
         }
         test("Absolute") - {
           assert(root / "omg" / "wtf" == root / "omg" / "wtf")
           assert(root / "omg" / "wtf" != root / "omg" / "wtf" / "bbq")
-          assert(root / "omg" / "wtf" / "bbq" startsWith root / "omg" / "wtf")
-          assert(root / "omg" / "wtf" startsWith root / "omg" / "wtf")
-          assert(!(root / "omg" / "wtf" startsWith root / "omg" / "wtf" / "bbq"))
+          assert((root / "omg" / "wtf" / "bbq").startsWith(root / "omg" / "wtf"))
+          assert((root / "omg" / "wtf").startsWith(root / "omg" / "wtf"))
+          assert(!((root / "omg" / "wtf").startsWith(root / "omg" / "wtf" / "bbq")))
         }
         test("Invalid") {
           compileError("""root/"omg"/"wtf" < "omg"/"wtf"""")
@@ -564,7 +564,7 @@ object PathTests extends TestSuite {
     test("issue201") {
       val p = Path("/omg") // driveRelative path does not throw exception.
       System.err.printf("p[%s]\n", posix(p))
-      assert(posix(p) contains "/omg")
+      assert(posix(p).contains("/omg"))
     }
     test("dynamicPwd") {
       val x = os.pwd
