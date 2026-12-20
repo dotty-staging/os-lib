@@ -383,8 +383,8 @@ object symlink {
       case p: SubPath => link / RelPath.up / p
       case p: Path => p
     })
-    val permArray: Array[FileAttribute[_]] =
-      if (perms == null) Array[FileAttribute[_]]()
+    val permArray: Array[FileAttribute[?]] =
+      if (perms == null) Array[FileAttribute[?]]()
       else Array(PosixFilePermissions.asFileAttribute(perms.toSet()))
 
     Files.createSymbolicLink(

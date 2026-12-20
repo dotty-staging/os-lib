@@ -70,8 +70,8 @@ object ResourceRoot {
   private[this] def renderClassloader(cl: java.lang.ClassLoader) = {
     cl.getClass.getName + "@" + java.lang.Integer.toHexString(cl.hashCode())
   }
-  implicit def classResourceRoot(cls: java.lang.Class[_]): ResourceRoot = Class(cls)
-  case class Class(cls: java.lang.Class[_]) extends ResourceRoot {
+  implicit def classResourceRoot(cls: java.lang.Class[?]): ResourceRoot = Class(cls)
+  case class Class(cls: java.lang.Class[?]) extends ResourceRoot {
     def getResourceAsStream(s: String) = cls.getResourceAsStream(s)
     def errorName = renderClassloader(cls.getClassLoader) + ":" + cls.getName
   }
