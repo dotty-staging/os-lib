@@ -28,7 +28,7 @@ object temp {
       deleteOnExit: Boolean = true,
       perms: PermSet = null
   ): Path = {
-    val permArray: Array[FileAttribute[_]] =
+    val permArray: Array[FileAttribute[?]] =
       if (perms == null) Array.empty
       else Array(PosixFilePermissions.asFileAttribute(perms.toSet()))
 
@@ -58,7 +58,7 @@ object temp {
       deleteOnExit: Boolean = true,
       perms: PermSet = null
   ): Path = {
-    val permArray: Array[FileAttribute[_]] =
+    val permArray: Array[FileAttribute[?]] =
       if (perms == null) Array.empty
       else Array(PosixFilePermissions.asFileAttribute(perms.toSet()))
 

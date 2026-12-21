@@ -42,7 +42,7 @@ class WatchServiceWatcher(
         p,
         p.toNIO.register(
           nioWatchService,
-          Array[WatchEvent.Kind[_]](ENTRY_CREATE, ENTRY_DELETE, ENTRY_MODIFY, OVERFLOW),
+          Array[WatchEvent.Kind[?]](ENTRY_CREATE, ENTRY_DELETE, ENTRY_MODIFY, OVERFLOW),
           modifiers: _*
         )
       )
@@ -65,7 +65,7 @@ class WatchServiceWatcher(
       System.err.println(s"[oslib.watch] (path=$p) $msg")
     }
 
-    def logWarningContextNull(e: WatchEvent[_]): Unit = {
+    def logWarningContextNull(e: WatchEvent[?]): Unit = {
       logWarning(
         s"Context is null for event kind='${e.kind().name()}' of class ${e.kind().`type`().getName}, " +
           s"this should never happen."

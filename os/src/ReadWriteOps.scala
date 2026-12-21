@@ -30,7 +30,7 @@ object write {
     checker.value.onWrite(target)
     if (createFolders) makeDir.all(target / RelPath.up, perms)
     if (perms != null && !exists(target)) {
-      val permArray: Array[FileAttribute[_]] =
+      val permArray: Array[FileAttribute[?]] =
         if (perms == null) Array.empty
         else Array(PosixFilePermissions.asFileAttribute(perms.toSet()))
       java.nio.file.Files.createFile(target.toNIO, permArray: _*)
@@ -57,7 +57,7 @@ object write {
     checker.value.onWrite(target)
 
     import collection.JavaConverters._
-    val permArray: Array[FileAttribute[_]] =
+    val permArray: Array[FileAttribute[?]] =
       if (perms == null) Array.empty
       else Array(PosixFilePermissions.asFileAttribute(perms.toSet()))
 
